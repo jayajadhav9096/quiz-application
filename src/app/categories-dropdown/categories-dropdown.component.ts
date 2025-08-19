@@ -28,13 +28,13 @@ export class CategoriesDropdownComponent {
 
   private initForm() {
     this.categoriesForm = this.fb.group({
-      category: ['Programming Language', Validators.required],
-      subcategory: ['CSS', Validators.required],
-      level: ['easy', Validators.required]
+      category: ['', Validators.required],
+      subcategory: ['', Validators.required],
+      level: ['', Validators.required]
     })
   }
 
-  private loadCategories() {
+  public loadCategories() {
     this.categoryService.getCategories().subscribe(list => this.categoryList = list);
   }
 
@@ -45,12 +45,12 @@ export class CategoriesDropdownComponent {
 
   }
 
-  protected startQuizz() {
+  public startQuizz() {
     const { category, subcategory, level } = this.categoriesForm.value;
     this.router.navigate(['/take-quiz'], {
       queryParams: { category, subcategory, level }
     })
-    console.log('Start test with:', category, subcategory, level);
+    // console.log('Start test with:', category, subcategory, level);
   }
 
 }

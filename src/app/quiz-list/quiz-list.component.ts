@@ -13,7 +13,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 })
 export class QuizListComponent {
   protected currentUser: User | null = null;
-  protected quizList: any[] = [];
+  public quizList: any[] = [];
   private loginService = inject(LoginService);
   private quizService = inject(QuizService);
   private activatedRoute = inject(ActivatedRoute);

@@ -1,6 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { filter, map, Observable, shareReplay, tap } from 'rxjs';
+import {  map, Observable, shareReplay } from 'rxjs';
 import { Answer, Question } from '../model/question';
 
 
@@ -69,7 +69,6 @@ export class QuizService {
 
   public getQuizById(quizId: string | undefined){
     const list = this.getAllQuiz();
-    // console.log(list, quizId);
     return list.find(quiz =>quiz.id == quizId);
   }
 

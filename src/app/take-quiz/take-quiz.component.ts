@@ -5,13 +5,13 @@ import { forkJoin, Observable } from 'rxjs';
 import { CanComponentDeactivate } from '../guards/can-deactivate.interface';
 import { Answer, Question } from '../model/question';
 import { QuizFormComponent } from '../quiz-form/quiz-form.component';
-import { QuizModalComponent } from '../quiz-model/quiz-model.component';
+import { QuizModelComponent } from '../quiz-model/quiz-model.component';
 import { LoginService } from '../services/login.service';
 import { QuizService } from '../services/quiz.service';
 
 @Component({
   selector: 'qc-take-quiz',
-  imports: [QuizFormComponent, AsyncPipe, NgIf, RouterLink, QuizModalComponent],
+  imports: [QuizFormComponent, AsyncPipe, NgIf, RouterLink, QuizModelComponent],
   templateUrl: './take-quiz.component.html',
   styleUrl: './take-quiz.component.css'
 })
@@ -20,10 +20,10 @@ export class TakeQuizComponent implements OnInit, CanComponentDeactivate {
   private quizService = inject(QuizService);
   private loginService = inject(LoginService);
 
-  protected category = "";
-  protected subCategory = "";
-  protected level = "";
-  protected questionList$!: Observable<Question[] | null>;
+  public category = "";
+  public subCategory = "";
+  public level = "";
+  public questionList$!: Observable<Question[] | null>;
   protected showResult = false;
 
   protected correctAnswerCount = 0;

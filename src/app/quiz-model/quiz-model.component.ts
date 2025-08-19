@@ -9,7 +9,7 @@ import { Modal } from 'bootstrap';
   imports: [CommonModule],
   styleUrls: ['./quiz-model.component.css'],
 })
-export class QuizModalComponent {
+export class QuizModelComponent {
   @Input() modalType: 'unanswered' | 'confirmSubmit' | 'navigateAway' | 'timeUp' | 'logout' | null = null;
   @Input() unansweredCount = 0;
   @Output() confirm = new EventEmitter<void>();

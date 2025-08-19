@@ -2,8 +2,6 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, catchError, map, Observable, of, throwError } from 'rxjs';
 import { User } from '../model/user';
-import { Router } from '@angular/router';
-import { JsonPipe } from '@angular/common';
 
 @Injectable({
   providedIn: 'root'
@@ -13,7 +11,7 @@ export class LoginService {
   private loginUser = new BehaviorSubject<User | null>(null);
   public loggedInUserDetils$ = this.loginUser.asObservable();
 
-  constructor(private http: HttpClient, private router: Router) { }
+  constructor(private http: HttpClient) { }
 
   public getUserList(): Observable<User[]> {
     return this.http.get<User[]>(this.loginUrl).pipe(

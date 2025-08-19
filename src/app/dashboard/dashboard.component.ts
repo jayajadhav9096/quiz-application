@@ -3,11 +3,11 @@ import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/rou
 import { FormsModule } from '@angular/forms';
 import { LoginService } from '../services/login.service';
 import { NgIf } from '@angular/common';
-import { QuizModalComponent } from '../quiz-model/quiz-model.component';
+import { QuizModelComponent } from '../quiz-model/quiz-model.component';
 
 @Component({
   selector: 'dashboard',
-  imports: [FormsModule, RouterLink, RouterLinkActive, NgIf, RouterOutlet, QuizModalComponent],
+  imports: [FormsModule, RouterLink, RouterLinkActive, NgIf, RouterOutlet, QuizModelComponent],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css'
 })

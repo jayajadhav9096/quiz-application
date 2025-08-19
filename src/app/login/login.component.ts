@@ -4,18 +4,18 @@ import { LoginService } from '../services/login.service';
 import { User } from '../model/user';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { QuizModalComponent } from '../quiz-model/quiz-model.component';
+import {  provideHttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'login',
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [ReactiveFormsModule, CommonModule,],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css',
 })
 export class LoginComponent {
 
   showPassword = false;
-  protected loginForm!: FormGroup;
+  public loginForm!: FormGroup;
   protected hasError: string | null = null;
 
   constructor(private loginService: LoginService, private router: Router) {

@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, inject, Input, OnDestroy, OnInit, Output } from '@angular/core';
-import { FormArray, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { interval, Subscription } from 'rxjs';
 import { TimerPipe } from '../cutomtimerpipe/timer.pipe';
@@ -26,15 +26,16 @@ export class QuizFormComponent implements OnInit, OnDestroy {
     this.setQuestionFormArray(list || []);
   }
 
-  protected quizForm = new FormGroup({
+  private fb = inject(FormBuilder)
+  private loginService = inject(LoginService);
+  private route = inject(ActivatedRoute);
+
+  public quizForm =this.fb.group({
     category: new FormControl(),
     subCategory: new FormControl(),
     level: new FormControl(),
     questions: new FormArray<FormControl<Question>>([]),
   });
-
-  private loginService = inject(LoginService);
-  private route = inject(ActivatedRoute);
 
   public currentUserFirstName: string = "";
   public currentQuestionIndex: number = 0;
@@ -73,7 +74,7 @@ export class QuizFormComponent implements OnInit, OnDestroy {
     list.map(que => this.createQuestionFG(que)).forEach(val => questionFA.push(val));
   }
   
-  protected getQuestionsFormArray() {
+  public getQuestionsFormArray() {
     return this.quizForm.get('questions') as FormArray;
   }
 
