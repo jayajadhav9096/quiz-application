@@ -53,11 +53,11 @@
   </div>
 </footer>
 
-
+<!-- popup Model -->
 <quiz-model 
 [modalType]="modalType" 
 (confirm)="handleConfirmLogout()"
+(onHide)="cleanupModal()"
 [show]="showModal"
-
 >
 </quiz-model>

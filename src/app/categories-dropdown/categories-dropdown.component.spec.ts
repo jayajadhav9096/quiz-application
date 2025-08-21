@@ -57,12 +57,11 @@ describe('CategoriesDropdownComponent', () => {
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
-  //correct
+
   it('should create', () => {
     expect(component).toBeTruthy();
   });
 
-  //correct
   it('should initialize the form with required controls', () => {
     expect(component.categoriesForm.contains('category')).toBeTrue();
     expect(component.categoriesForm.contains('subcategory')).toBeTrue();
@@ -101,7 +100,6 @@ describe('CategoriesDropdownComponent', () => {
     expect(component.categoryList).toEqual(mockCategories);
   });
 
-  // correct
   it('should navigate to /take-quiz with query params on startQuizz', () => {
     mockCategoryService.getCategories.and.returnValue(of(mockCategories));
     fixture.detectChanges(); // ensure form is ready
@@ -125,11 +123,9 @@ describe('CategoriesDropdownComponent', () => {
 
   it('should update subCategoryList when category changes', fakeAsync(() => {
     mockCategoryService.getCategories.and.returnValue(of(mockCategories));
-    fixture.detectChanges(); // triggers ngOnInit and constructor logic
-
+    fixture.detectChanges();
     component.categoriesForm.get('category')?.setValue('Programming Language');
     tick();
-
     expect(component.subCategoryList).toEqual(['HTML', 'CSS', 'JAVASCRIPT']);
   }));
 

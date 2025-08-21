@@ -7,7 +7,6 @@ export const authGuard: CanActivateFn = () => {
   const loginService = inject(LoginService);
   const router = inject(Router);
   return loginService.loggedInUserDetils$.pipe(map(user=>{
-    // console.log('user', user);
     if(user){
       return true;
     }else{

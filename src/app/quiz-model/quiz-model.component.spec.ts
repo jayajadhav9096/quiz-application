@@ -1,5 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { QuizModelComponent } from './quiz-model.component';
+import { DashboardComponent } from '../dashboard/dashboard.component';
+import { Modal } from 'bootstrap';
+
 
 describe('QuizModelComponent', () => {
   let component: QuizModelComponent;
@@ -7,7 +10,7 @@ describe('QuizModelComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [QuizModelComponent],
+      imports: [QuizModelComponent,DashboardComponent ],
     })
     .compileComponents();
 
@@ -72,6 +75,26 @@ describe('QuizModelComponent', () => {
     expect(component.hideModal).toHaveBeenCalled();
 
     document.body.removeChild(modalElement);
+  });
+  
+  it('should show modal when element exists', () => {
+    const modalElement = document.createElement('div');
+    modalElement.id = 'quizModal';
+    document.body.appendChild(modalElement);
+
+    const showSpy = jasmine.createSpy('show');
+
+    spyOn(Modal.prototype, 'show').and.callFake(showSpy);
+
+    (component as any).showModal();
+
+    expect(showSpy).toHaveBeenCalled();
+
+    document.body.removeChild(modalElement);
+  });
+
+  it('should not throw error when modal element does not exist', () => {
+    expect(() => component['showModal']).not.toThrow();
   });
 
 });

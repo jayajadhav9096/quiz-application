@@ -8,7 +8,9 @@ import { User } from '../model/user';
 })
 export class LoginService {
   private loginUrl = "sample-data/login-credentials.json";
-  private loginUser = new BehaviorSubject<User | null>(null);
+  // private loginUser = new BehaviorSubject<User | null>(null);
+  private loginUser: BehaviorSubject<User | null> = new BehaviorSubject<User | null>(null);
+
   public loggedInUserDetils$ = this.loginUser.asObservable();
 
   constructor(private http: HttpClient) { }

@@ -28,7 +28,7 @@ export class ViewQuizComponent {
       const quizId = obj['id'];
       const quiz = this.quizService.getQuizById(quizId);
       if (quiz) {
-        console.log("scoreo",quiz)
+        console.log("score",quiz)
         this.questionList = quiz.questions;
         this.category = quiz.category;
         this.subCategory =  quiz.subCategory;

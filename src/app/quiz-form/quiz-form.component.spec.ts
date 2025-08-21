@@ -1,39 +1,3 @@
-// import { ComponentFixture, TestBed } from '@angular/core/testing';
-
-// import { QuizFormComponent } from './quiz-form.component';
-// import { provideHttpClient } from '@angular/common/http';
-// import { ActivatedRoute, provideRouter } from '@angular/router';
-
-// describe('QuizFormComponent', () => {
-//   let component: QuizFormComponent;
-//   let fixture: ComponentFixture<QuizFormComponent>;
-
-//   beforeEach(async () => {
-//     await TestBed.configureTestingModule({
-//       imports: [QuizFormComponent],
-//       providers: [ provideHttpClient(),
-//           provideRouter([]),
-//           {
-//             provide: ActivatedRoute,
-//             useValue: {
-//               snapshot: { params: {}, queryParams: {} },
-//               paramMap: new Map(),
-//               queryParamMap: new Map()
-//             }
-//           }
-//         ]
-//     })
-//     .compileComponents();
-
-//     fixture = TestBed.createComponent(QuizFormComponent);
-//     component = fixture.componentInstance;
-//     fixture.detectChanges();
-//   });
-
-//   it('should create', () => {
-//     expect(component).toBeTruthy();
-//   });
-// });
 import { TestBed, tick , fakeAsync } from '@angular/core/testing';
 import { QuizFormComponent } from './quiz-form.component';
 import { provideRouter } from '@angular/router';

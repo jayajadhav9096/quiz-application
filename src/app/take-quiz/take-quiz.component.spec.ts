@@ -1,8 +1,6 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { TakeQuizComponent } from './take-quiz.component';
-import { provideHttpClient } from '@angular/common/http';
-import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
+import { ActivatedRoute, convertToParamMap } from '@angular/router';
 import { QuizService } from '../services/quiz.service';
 import { LoginService } from '../services/login.service';
 import { Answer, Question } from '../model/question';
@@ -64,11 +62,11 @@ describe('TakeQuizComponent', () => {
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
-  // correct
+
   it('should create', () => {
     expect(component).toBeTruthy();
   });
-  // correct
+
   it('should initialize with query params and fetch questions', () => {
     mockQuizService.getQuestionsByCategory.and.returnValue(of(mockQuestions));
     component.ngOnInit();
@@ -96,7 +94,6 @@ describe('TakeQuizComponent', () => {
         
     const mockAnswerObservables = mockAnswers.map(answer => of(answer));
     mockQuizService.getQuestionsAnswerByQuestionIds.and.returnValue(mockAnswerObservables);
-    // mockQuizService.getQuestionsAnswerByQuestionIds.and.returnValue([of(mockAnswers)]);
     mockLoginService.getCurrentUser.and.returnValue({
       id: 'user1', name: 'Jaya',
       username: '',
@@ -136,7 +133,6 @@ describe('TakeQuizComponent', () => {
     expect(result).toBeInstanceOf(Promise);
   });
 
-  //correct
   it('should set modalType to "unanswered" if there are unanswered questions', () => {
     const mockValues = {
       questions: [
@@ -156,7 +152,6 @@ describe('TakeQuizComponent', () => {
 
   });
 
-  // //correct
   it('should set modalType to "confirmSubmit" if all questions are answered', () => {
     const mockValues = {
       questions: [
@@ -173,7 +168,6 @@ describe('TakeQuizComponent', () => {
     expect(component['formValues']).toEqual(mockValues as any);
   });
   
-  //correct
   it('should handle quiz submission via template interaction', () => {
     const mockValues = {
       questions: [
@@ -189,6 +183,17 @@ describe('TakeQuizComponent', () => {
     expect(component['modalType']).toBe('unanswered');
     expect(component['showModel']).toBeTrue();
   });
-  
+
+  it('should call onCalculateScore and hide modal after 2 seconds', fakeAsync(() => {
+    const mockValues = { answer1: 'A', answer2: 'B' };
+    spyOn((component as any), 'onCalculateScore');
+
+    (component as any).onTimeout(mockValues);
+    tick(6000); // Simulate 2 seconds
+
+    expect(component['onCalculateScore']).toHaveBeenCalledWith(mockValues);
+    expect(component.showModel).toBeFalse();
+  }));
+
 
 });

@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { LoginService } from '../services/login.service';
@@ -14,8 +14,6 @@ import { QuizModelComponent } from '../quiz-model/quiz-model.component';
 export class DashboardComponent implements OnInit {
 
   showModal = false;
-
-
   currentUserFirstName: string = "";
   protected isAdmin: boolean = false;
   modalType: 'logout' | null = null;
@@ -25,17 +23,16 @@ export class DashboardComponent implements OnInit {
 
   ngOnInit(): void {
     this.getCurrentUserName();
-    const user = this.loginService.getCurrentUser()?.role;
-    this.isAdmin = user === 'admin';
+    const user = this.loginService.getCurrentUser();
+    this.isAdmin = user?.role === 'admin';
   }
 
-  private getCurrentUserName() {
+  protected getCurrentUserName() {
     const user = this.loginService.getCurrentUser();
     if (user)
-      this.currentUserFirstName = user.name;
+      this.currentUserFirstName = user?.name;
   }
 
-  
   onLogout(): void {
     this.modalType = 'logout';
     this.showModal = true;
