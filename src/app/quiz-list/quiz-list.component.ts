@@ -18,10 +18,15 @@ export class QuizListComponent {
   private quizService = inject(QuizService);
   private activatedRoute = inject(ActivatedRoute);
   private mode: string | undefined = "";
+  protected currentPage: number = 1;
+  private itemsPerPage: number = 5;
+  protected paginatedItems: any[] = [];
+
 
   ngOnInit(): void {
     this.mode = this.activatedRoute.snapshot.data['mode'];
     this.getAttemptedTest();
+    this.updatePaginatedItems();
   }
 
   private getAttemptedTest() {
@@ -36,5 +41,29 @@ export class QuizListComponent {
   deleteQuizResult(quizId: string): void {
     this.quizService.deleteQuizById(quizId);
     this.getAttemptedTest();
+  }
+
+  previousePage(){
+    if (this.currentPage > 1) {
+      this.currentPage--;
+      this.updatePaginatedItems();
+    }
+  }
+
+  nextPage(){  
+    if (this.currentPage < this.totalPages) {
+      this.currentPage++;
+      this.updatePaginatedItems();
+    }
+  }
+
+  updatePaginatedItems(){
+  const start = (this.currentPage - 1) * this.itemsPerPage;
+  const end = start + this.itemsPerPage;
+  this.paginatedItems = this.quizList.slice(start, end);
+  }
+
+  get totalPages(): number{
+    return Math.ceil(this.quizList.length / this.itemsPerPage);
   }
 }

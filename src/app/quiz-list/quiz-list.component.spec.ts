@@ -99,4 +99,19 @@ describe('QuizListComponent', () => {
     expect(quizServiceSpy.deleteQuizById).toHaveBeenCalledWith('q1');
     expect(component.quizList.length).toBe(0);
   });
+
+  // fit('should calculate total page correctly',()=>{
+  //   const fixture = TestBed.createComponent(QuizListComponent);
+  //   const component = fixture.componentInstance;
+  //   fixture.detectChanges();
+  //   expect((component as any).totalPages()).toBe(2);
+  // })
+  
+  // fit('should update paginated items correctly for page 1', () => {
+  //   const fixture = TestBed.createComponent(QuizListComponent);
+  //   const component = fixture.componentInstance;
+  //   fixture.detectChanges();
+  //   expect((component as any).updatePaginatedItems()).toBe(2);
+  // });
+
 });
